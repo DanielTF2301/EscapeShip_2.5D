@@ -144,8 +144,13 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    void OnGUI()
-    {
-        GUI.Label(new Rect(16f, 16f, 220f, 32f), "Lives: " + Mathf.Max(currentLives, 0));
-    }
+    /// <summary>
+    /// Lives left (never below 0). Used by the HUD.
+    /// </summary>
+    public int CurrentLives => Mathf.Max(currentLives, 0);
+
+    /// <summary>
+    /// Starting (and maximum) lives. Used by the HUD.
+    /// </summary>
+    public int MaxLives => lives;
 }

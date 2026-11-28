@@ -101,12 +101,6 @@ public class PlayerShooting : MonoBehaviour
      
     }
 
-    void OnGUI()
-    {
-        if (infiniteAmmo) return;
-
-        GUI.Label(new Rect(16f, 88f, 260f, 24f), "Ammo: " + currentAmmo + "/" + maxAmmo);
-    }
 
     void PlayShootSound()
     {

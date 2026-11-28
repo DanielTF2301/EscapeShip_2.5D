@@ -47,17 +47,4 @@ public class PlayerFuel : MonoBehaviour
         }
     }
 
-    void OnGUI()
-    {
-        Rect back = new Rect(16f, 134f, 220f, 18f);
-
-        GUI.color = new Color(0f, 0f, 0f, 0.6f);
-        GUI.DrawTexture(back, Texture2D.whiteTexture);
-
-        GUI.color = Fraction > 0.25f ? new Color(0.18f, 0.89f, 0.9f) : new Color(1f, 0.35f, 0.2f);
-        GUI.DrawTexture(new Rect(back.x + 2f, back.y + 2f, (back.width - 4f) * Fraction, back.height - 4f), Texture2D.whiteTexture);
-
-        GUI.color = Color.white;
-        GUI.Label(new Rect(back.x, back.y - 20f, 220f, 20f), HasFuel ? "Fuel" : "NO FUEL");
-    }
 }

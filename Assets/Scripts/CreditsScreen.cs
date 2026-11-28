@@ -12,6 +12,12 @@ public class CreditsScreen : MonoBehaviour
     [SerializeField] private RectTransform creditsText;
     [SerializeField] private float scrollSpeed = 110f;
 
+    [Header("Music (optional)")]
+    [Tooltip("Played while the credits run, through the Music mixer group.")]
+    [SerializeField] private AudioClip creditsMusic;
+    [Tooltip("If on, the scroll speed is set so the credits end exactly when the music ends.")]
+    [SerializeField] private bool syncScrollToMusic = false;
+
     RectTransform parentRect;
 
     void Start()
@@ -27,6 +33,22 @@ public class CreditsScreen : MonoBehaviour
 
         // The text starts just below the screen.
         creditsText.anchoredPosition = Vector2.zero;
+
+        if (creditsMusic != null)
+        {
+            AudioSource music = gameObject.AddComponent<AudioSource>();
+            music.clip = creditsMusic;
+            music.loop = false;
+            music.spatialBlend = 0f;
+            music.outputAudioMixerGroup = VolumeManager.MusicGroup;
+            music.Play();
+
+            if (syncScrollToMusic)
+            {
+                float textHeight = Mathf.Max(creditsText.rect.height, LayoutUtility.GetPreferredHeight(creditsText));
+                scrollSpeed = (parentRect.rect.height + textHeight) / creditsMusic.length;
+            }
+        }
     }
 
     void Update()

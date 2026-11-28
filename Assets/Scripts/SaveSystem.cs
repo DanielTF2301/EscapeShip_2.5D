@@ -1,9 +1,11 @@
 using UnityEngine;
 
+// Everything that is saved between game sessions (PlayerPrefs): best score, highest level and checkpoint.
 public static class SaveSystem
 {
     const string MaxScoreKey = "MaxScore";
     const string MaxLevelKey = "MaxLevel";
+    const string GameCompletedKey = "GameCompleted";
     const string HasCheckpointKey = "HasCheckpoint";
     const string CheckpointSceneKey = "CheckpointScene";
     const string CheckpointXKey = "CheckpointX";
@@ -44,6 +46,19 @@ public static class SaveSystem
         PlayerPrefs.Save();
     }
 
+    // ---------- Game completed (unlocks the credits) ----------
+
+    public static bool HasCompletedGame()
+    {
+        return PlayerPrefs.GetInt(GameCompletedKey, 0) == 1;
+    }
+
+    public static void SetGameCompleted()
+    {
+        PlayerPrefs.SetInt(GameCompletedKey, 1);
+        PlayerPrefs.Save();
+    }
+
     // ---------- Checkpoint (one, tied to the scene where it was reached) ----------
 
     public static void SaveCheckpoint(string scenePath, Vector3 position)
@@ -73,6 +88,11 @@ public static class SaveSystem
         return true;
     }
 
+    public static bool HasCheckpoint()
+    {
+        return PlayerPrefs.GetInt(HasCheckpointKey, 0) == 1;
+    }
+
     public static void ClearCheckpoint()
     {
         PlayerPrefs.DeleteKey(HasCheckpointKey);
@@ -92,11 +112,7 @@ public static class SaveSystem
     {
         PlayerPrefs.DeleteKey(MaxScoreKey);
         PlayerPrefs.DeleteKey(MaxLevelKey);
+        PlayerPrefs.DeleteKey(GameCompletedKey);
         ClearCheckpoint();
-    }
-
-    public static bool HasCheckpoint()
-    {
-        return PlayerPrefs.GetInt(HasCheckpointKey, 0) == 1;
     }
 }

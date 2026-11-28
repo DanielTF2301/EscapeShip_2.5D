@@ -1,5 +1,8 @@
 using UnityEngine;
 
+// One per level scene. Keeps the score of the current attempt, shows it on screen
+// and saves the best score and the highest level reached.
+// Dying loses the points of the current attempt; completing the level banks them.
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance { get; private set; }
@@ -60,6 +63,12 @@ public class ScoreManager : MonoBehaviour
         LevelScore = 0;
 
         SaveSystem.SaveMaxScore(GameSession.TotalScore);
+
+        // Finishing the last level unlocks the credits.
+        if (LevelManager.CurrentLevelNumber() == LevelManager.LevelCount)
+        {
+            SaveSystem.SetGameCompleted();
+        }
     }
 
     /// <summary>
@@ -70,11 +79,10 @@ public class ScoreManager : MonoBehaviour
         SaveSystem.SaveMaxScore(TotalScore);
     }
 
-    void OnGUI()
-    {
-        GUI.Label(new Rect(16f, 40f, 260f, 32f), "Score: " + TotalScore);
-        GUI.Label(new Rect(16f, 64f, 260f, 32f), "Best: " + Mathf.Max(SaveSystem.GetMaxScore(), TotalScore));
-    }
+    /// <summary>
+    /// Best score saved, or the current total if it is already higher. Used by the HUD.
+    /// </summary>
+    public int BestScore => Mathf.Max(SaveSystem.GetMaxScore(), TotalScore);
 
     // Right-click the component title > Reset Save Data (handy while testing).
     [ContextMenu("Reset Save Data")]
