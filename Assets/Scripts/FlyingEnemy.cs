@@ -14,6 +14,11 @@ public class FlyingEnemy : MonoBehaviour
     [SerializeField] private float floatingHeight = 1f;
     [SerializeField] private float floatingDuration = 1f;
 
+    [Header("After hitting the ship")]
+    [Tooltip("Seconds it backs off after touching the ship, so it does not stay glued to it. 0 = no retreat.")]
+    [SerializeField] private float retreatTime = 0.8f;
+    [SerializeField] private float retreatDistance = 3f;
+
     private Transform playerTransform;
 
     private Vector3 startPosition;
@@ -29,6 +34,7 @@ public class FlyingEnemy : MonoBehaviour
     private EnemyState currentState = EnemyState.Idle;
     private bool snapFacing;
     private float facingAngle;
+    private float retreatUntil;
 
     private void Awake()
     {
@@ -57,6 +63,7 @@ public class FlyingEnemy : MonoBehaviour
         // The pool reuses the object. Start does not run again, so the origin is stored here.
         startPosition = transform.position;
         snapFacing = true;
+        retreatUntil = 0f;
         StartFloating();
     }
 
@@ -76,6 +83,13 @@ public class FlyingEnemy : MonoBehaviour
             return;
         }
 
+        // Backing off after touching the ship: keep the retreat tween and just look at the player.
+        if (Time.time < retreatUntil)
+        {
+            FacePlayer();
+            return;
+        }
+
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
         if (distanceToPlayer <= detectionRange)
@@ -89,6 +103,35 @@ public class FlyingEnemy : MonoBehaviour
 
         // Also while chasing: DOMove does not rotate the transform.
         FacePlayer();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (retreatTime <= 0f || playerTransform == null)
+        {
+            return;
+        }
+
+        if (collision.collider.GetComponentInParent<PlayerHealth>() == null)
+        {
+            return;
+        }
+
+        // Back off for a moment so the enemy does not stay glued to the ship.
+        retreatUntil = Time.time + retreatTime;
+
+        Vector3 away = transform.position - playerTransform.position;
+        away.z = 0f;
+        away = away.normalized * retreatDistance;
+
+        if (floatingTween != null && floatingTween.IsActive())
+        {
+            floatingTween.Kill();
+        }
+
+        floatingTween = transform
+                    .DOMove(transform.position + away, retreatTime)
+                    .SetEase(Ease.OutQuad);
     }
 
     // The model's head (local +Z) looks at the player on the XY plane.
