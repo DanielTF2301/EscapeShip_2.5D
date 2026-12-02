@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
-// Put it on an empty object in the MainMenu scene and hook the buttons to its public methods.
 public class MainMenu : MonoBehaviour
 {
     [Header("Panels")]

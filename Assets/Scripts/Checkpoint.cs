@@ -1,11 +1,5 @@
 using UnityEngine;
 
-// Put it on an object with a Collider. It works in both ways:
-//  - Is Trigger ON: the ship activates it by passing through.
-//  - Is Trigger OFF (solid): the ship activates it by touching it.
-// When activated, it becomes the respawn point for this level.
-// The ship reappears ABOVE the top of the checkpoint (measured from its collider, so it does not
-// depend on where the model's pivot is), or at Respawn Point if you set one.
 [RequireComponent(typeof(Collider))]
 public class Checkpoint : MonoBehaviour
 {

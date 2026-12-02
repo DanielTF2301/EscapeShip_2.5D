@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Everything that is saved between game sessions (PlayerPrefs): best score, highest level and checkpoint.
 public static class SaveSystem
 {
     const string MaxScoreKey = "MaxScore";

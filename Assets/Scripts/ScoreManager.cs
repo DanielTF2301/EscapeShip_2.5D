@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// One per level scene. Keeps the score of the current attempt, shows it on screen
-// and saves the best score and the highest level reached.
-// Dying loses the points of the current attempt; completing the level banks them.
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance { get; private set; }

@@ -7,9 +7,6 @@ public enum PowerUpType
     Fuel
 }
 
-// Put it on any object (a sphere, a model...). It becomes a trigger, spins and floats,
-// and when the ship touches it, it gives lives, ammo or fuel. If the ship does not need it
-// (full lives, full ammo, full tank) the pickup is left where it is.
 [RequireComponent(typeof(Collider))]
 public class PowerUp : MonoBehaviour
 {

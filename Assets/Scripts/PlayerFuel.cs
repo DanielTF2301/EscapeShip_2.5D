@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Fuel of the ship. PlayerMovement spends it while thrusting. Fuel pickups (PowerUp) refill it,
-// and so does resting on the LaunchPad (so the player can never get stuck without fuel).
 public class PlayerFuel : MonoBehaviour
 {
     [SerializeField] private float maxFuel = 100f;

@@ -79,7 +79,6 @@ public class PlayerMovement : MonoBehaviour
         float rotationValue = rotation.ReadValue<float>();
         if (rotationValue == 0) return;
 
-        // >0 = izquierda (A), <0 = derecha (D)
         float angle = Mathf.Sign(rotationValue) * rotationForce * Time.fixedDeltaTime;
         transform.Rotate(Vector3.forward, angle, Space.World);
     }

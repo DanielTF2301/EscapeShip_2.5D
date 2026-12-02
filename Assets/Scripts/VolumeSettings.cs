@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Put it on the options panel (main menu and pause menu). Three sliders: Master, Music and SFX.
 public class VolumeSettings : MonoBehaviour
 {
     [SerializeField] private Slider masterSlider;

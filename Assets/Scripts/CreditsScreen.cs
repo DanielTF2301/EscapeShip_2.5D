@@ -3,10 +3,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Credits scene. The text scrolls up by itself and, when it is gone, goes back to the main menu.
-// Esc or the Back button (hooked to BackToMenu) skip it.
-// The credits text RectTransform: anchored at the bottom center, pivot (0.5, 1), with a
-// Content Size Fitter (Horizontal: Unconstrained, Vertical: Preferred Size) so its height follows the text.
 public class CreditsScreen : MonoBehaviour
 {
     [SerializeField] private RectTransform creditsText;

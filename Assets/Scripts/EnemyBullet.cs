@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -11,13 +10,13 @@ public class EnemyBullet : MonoBehaviour
     float dieAt;
     bool consumed;
     Rigidbody body;
+    TrailRenderer trail;
 
     void Awake()
     {
         GetComponent<Collider>().isTrigger = true;
 
         body = GetComponent<Rigidbody>();
-
         if (body == null)
         {
             body = gameObject.AddComponent<Rigidbody>();
@@ -27,6 +26,8 @@ public class EnemyBullet : MonoBehaviour
         body.useGravity = false;
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+
+        trail = GetComponentInChildren<TrailRenderer>();
     }
 
     public void Launch(Vector3 direction, float speed, int damageAmount)
@@ -39,6 +40,11 @@ public class EnemyBullet : MonoBehaviour
         if (velocity.sqrMagnitude > 0.001f)
         {
             transform.rotation = Quaternion.LookRotation(Vector3.forward, velocity);
+        }
+
+        if (trail != null)
+        {
+            trail.Clear();
         }
     }
 

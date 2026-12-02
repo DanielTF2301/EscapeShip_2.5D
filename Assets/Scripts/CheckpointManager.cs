@@ -1,9 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Remembers the last checkpoint reached. It is saved with SaveSystem (PlayerPrefs), so it survives
-// level reloads and also closing the game.
-// It only counts for the scene where it was reached: in any other level it is ignored.
 public static class CheckpointManager
 {
     public static void SetCheckpoint(Vector3 position)

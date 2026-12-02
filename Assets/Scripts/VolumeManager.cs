@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-// Keeps the three volumes (Master, Music, SFX) saved and applied to the AudioMixer.
-// It creates itself when the game starts, so the saved volumes are applied in every scene.
-// The mixer must be at Assets/Resources/MainMixer with these exposed parameters:
-// MasterVolume, MusicVolume and SFXVolume. Its groups must be Master/Music and Master/SFX.
 public class VolumeManager : MonoBehaviour
 {
     public const string MasterParam = "MasterVolume";

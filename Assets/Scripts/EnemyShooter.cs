@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Add it to a flying enemy (next to FlyingEnemy) to make it shoot at the ship while it chases it.
-// It needs an EnemyBulletPool in the level. It only shoots when the ship is in range and, if
-// Require Line Of Sight is on, when no rock or wall is in the way.
 public class EnemyShooter : MonoBehaviour
 {
     [Header("Shooting")]

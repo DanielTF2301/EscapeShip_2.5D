@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// One per level that has shooter enemies. Keeps a pool of EnemyBullet objects and lets any shooter
-// fire through EnemyBulletPool.Instance (a prefab cannot reference scene objects, so they find it here).
 public class EnemyBulletPool : MonoBehaviour
 {
     public static EnemyBulletPool Instance { get; private set; }

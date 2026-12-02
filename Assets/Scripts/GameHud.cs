@@ -2,9 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// In-game HUD (lives, fuel, ammo, score, best score and level) with the same look as the menus.
-// Put it on any object of the level (for example GameManager). It builds its own Canvas and finds the
-// ship's scripts by itself, so there is nothing else to set up.
 public class GameHud : MonoBehaviour
 {
     [Header("Size")]

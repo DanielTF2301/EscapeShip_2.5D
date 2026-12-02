@@ -2,9 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Contact with an enemy costs its damage (multiplied while the ship is shrunk).
-// The ship blinks and ignores hits for one second.
-// At zero lives the ship explodes (CollisionManager plays the explosion and restarts the level).
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int lives = 5;

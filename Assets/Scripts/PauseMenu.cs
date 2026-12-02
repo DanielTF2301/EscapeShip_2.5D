@@ -2,8 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-// Put it on an always-active object of the level (for example the pause Canvas), not on the panels,
-// because inactive objects do not run Update. Esc, P or the gamepad Start button toggle the pause.
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;     // Resume / Options / Main menu buttons

@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Pooled projectile that looks like a laser. The collider stays on the root;
-// the stretched beam is a child, so scaling the mesh does not deform the trigger.
 public class BulletController : MonoBehaviour
 {
     [Header("Bullet Settings")]

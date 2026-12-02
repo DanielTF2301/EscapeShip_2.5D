@@ -2,9 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Three enemy groups spawn from their pools once the ship passes startX.
-// The area is an XY ellipse: the same Z as the player, less height than width,
-// and a minimum height so they never spawn under the ground.
 public class EnemySpawner : MonoBehaviour
 {
     [System.Serializable]
