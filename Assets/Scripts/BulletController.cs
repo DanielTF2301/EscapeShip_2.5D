@@ -8,6 +8,10 @@ public class BulletController : MonoBehaviour
     [Header("Bullet Settings")]
     [SerializeField] private float bulletLifeTime = 1.6f;
 
+    [Header("Visuals")]
+    [Tooltip("Optional but recommended. A URP material (for example Unlit, light blue) used by the beam and the trail. If empty, CombatVfx creates one at runtime.")]
+    [SerializeField] private Material laserMaterial;
+
     int damage = 1;
     bool consumed;
     TrailRenderer trail;
@@ -16,6 +20,15 @@ public class BulletController : MonoBehaviour
     public void SetDamage(int value)
     {
         damage = value;
+    }
+
+    /// <summary>
+    /// Shorter or longer flight for this shot (1 = normal). Used for the reduced range while the ship is shrunk.
+    /// </summary>
+    public void SetRangeMultiplier(float multiplier)
+    {
+        CancelInvoke(nameof(DeactivateBullet));
+        Invoke(nameof(DeactivateBullet), bulletLifeTime * multiplier);
     }
 
     void OnEnable()
@@ -50,6 +63,12 @@ public class BulletController : MonoBehaviour
         }
     }
 
+    // The assigned material wins; CombatVfx is only the fallback.
+    Material LaserMaterial()
+    {
+        return laserMaterial != null ? laserMaterial : CombatVfx.GetLaserMaterial();
+    }
+
     void EnsureLaserVisuals()
     {
         transform.localScale = Vector3.one * 0.2f;
@@ -64,7 +83,7 @@ public class BulletController : MonoBehaviour
         if (meshRenderer != null)
         {
             meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            meshRenderer.material = CombatVfx.GetLaserMaterial();
+            meshRenderer.sharedMaterial = LaserMaterial();
         }
 
         Transform beam = transform.Find("LaserBeam");
@@ -84,7 +103,7 @@ public class BulletController : MonoBehaviour
             MeshRenderer beamRenderer = beamObject.AddComponent<MeshRenderer>();
             beamRenderer.shadowCastingMode = ShadowCastingMode.Off;
             beamRenderer.receiveShadows = false;
-            beamRenderer.material = CombatVfx.GetLaserMaterial();
+            beamRenderer.sharedMaterial = LaserMaterial();
         }
 
         beam.localPosition = Vector3.zero;
@@ -109,7 +128,7 @@ public class BulletController : MonoBehaviour
             trail.textureMode = LineTextureMode.Stretch;
             trail.shadowCastingMode = ShadowCastingMode.Off;
             trail.receiveShadows = false;
-            trail.material = CombatVfx.GetLaserMaterial();
+            trail.sharedMaterial = LaserMaterial();
 
             Gradient gradient = new Gradient();
             gradient.SetKeys(
@@ -138,10 +157,9 @@ public class BulletController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.isTrigger) return;
-
+        // Triggers (power-ups, checkpoints, enemy bullets...) do not stop the shot.
         // An enemy has several colliders. consumed stops the same hit from applying damage more than once.
-        if (consumed || other.CompareTag("Player") || other.GetComponent<BulletController>() != null)
+        if (consumed || other.isTrigger || other.CompareTag("Player") || other.GetComponent<BulletController>() != null)
         {
             return;
         }
@@ -155,11 +173,5 @@ public class BulletController : MonoBehaviour
 
         consumed = true;
         DeactivateBullet();
-    }
-
-    public void SetRangeMultiplier(float multiplier)
-    {
-        CancelInvoke(nameof(DeactivateBullet));
-        Invoke(nameof(DeactivateBullet), bulletLifeTime * multiplier);
     }
 }

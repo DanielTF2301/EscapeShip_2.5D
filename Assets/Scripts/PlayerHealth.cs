@@ -79,9 +79,23 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
+        TakeDamage(enemy.Damage);
+    }
+
+    /// <summary>
+    /// Applies damage from any source (touching an enemy, enemy bullets...).
+    /// Respects the invulnerability time and the extra damage taken while shrunk.
+    /// </summary>
+    public void TakeDamage(int amount)
+    {
+        if (dead || invulnerable)
+        {
+            return;
+        }
+
         // While shrunk the ship takes more damage than normal.
         float multiplier = shrink != null ? shrink.DamageTakenMultiplier : 1f;
-        int finalDamage = Mathf.CeilToInt(enemy.Damage * multiplier);
+        int finalDamage = Mathf.CeilToInt(amount * multiplier);
 
         invulnerable = true;
         currentLives -= finalDamage;
