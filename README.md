@@ -6,7 +6,7 @@
 
 `Unity 6 (6000.6.5f1)` · `URP` · `WebGL / Windows`
 
-[▶ Jugar online](https://[usuario].itch.io/[juego]) · [🎬 Vídeos y presentación](https://www.canva.com/[enlace])
+[▶ Jugar online](https://lanrra.itch.io/escapeship) · [🎬 Vídeos y presentación](https://canva.link/7xhxkmr2hsgpns5)
 
 </div>
 
@@ -27,8 +27,8 @@ El planeta rojo se ha convertido en una trampa. Tras un aterrizaje forzoso, la c
 | Acción | Control |
 |---|---|
 | Girar la nave | `A` / `D` |
-| Propulsor | `[tecla de propulsor]` |
-| Disparar | `[tecla de disparo]` |
+| Propulsor | `[tecla espaciadora]` |
+| Disparar | `[Click izquierdo de ratón]` |
 | Encogerse (mantener) | `Shift izquierdo` |
 | Pausa | `Esc` o `P` |
 
@@ -153,7 +153,7 @@ Assets/
 ## ▶️ Cómo ejecutarlo
 
 ### Jugar online
-Entra en **[itch.io](https://[usuario].itch.io/[juego])** y juega desde el navegador.
+Entra en **[itch.io](https://lanrra.itch.io/escapeship)** y juega desde el navegador.
 
 ### Abrir el proyecto en Unity
 1. Clona el repositorio:
@@ -172,15 +172,15 @@ Entra en **[itch.io](https://[usuario].itch.io/[juego])** y juega desde el naveg
 
 ## 🙌 Créditos
 
-**Desarrollo:** [Tu nombre]
+**Desarrollo:** Lanrra
 
 **Modelos 3D**
-- *FREE Low Poly Spaceships* — [autor]
-- *Sci-Fi RTS pack* — [autor]
+- *FREE Low Poly Spaceships* — Lendich
+- *Sci-Fi RTS pack* — Small Hearth Studios
 
-**Música:** «[Título]» — [Autor] ([Licencia])
+**Música:** «Suspense Sci Fi Underscore Music Loop» — Cyberwave, «NGGY Up» — RA
 
-**Efectos de sonido:** [Fuente y autor]
+**Efectos de sonido:** Sergio
 
 **Tipografía:** [Orbitron](https://fonts.google.com/specimen/Orbitron) — Matt McInerney (SIL Open Font License)
 
